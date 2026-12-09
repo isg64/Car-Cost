@@ -1,47 +1,93 @@
 import sys
 
 
-MPGNATIONAL = 20
+MPGNATIONAL = 25.6
 CPGNATIONAL = 3.19
 
 
-distance = float(input("Enter the number of miles that you need to drive: "))
 
-print("Press 0 if you're unsure. It will autofill to National Average")
-cpg = float(input("Enter the current cost per gallon: "))
-if cpg == 0:
-    cpg = CPGNATIONAL
 
-mpg = float(input("Enter your car's miles per gallon: "))
-if mpg == 0:
-    mpg = MPGNATIONAL
+def distance_assign():
+    print("")
+    distance = float(input("Enter the number of miles that you need to drive: "))
+    return distance
+
+def cpg_assign():
+    print("")
+    print("Press 0 if you're unsure. It will autofill to current local price.")
+    cpg = float(input("Enter the current cost per gallon: "))
+    if cpg == 0:
+        cpg = CPGNATIONAL
+    return cpg
+
+def mpg_assign():
+    print("")
+    print("Press 0 if you're unsure. It will autofill to National Average.")
+    mpg = float(input("Enter your car's miles per gallon: "))
+    if mpg == 0:
+        mpg = MPGNATIONAL
+    return mpg
+
+def drive_cost(distance, cpg, mpg):
+    gallons = distance / mpg
+    cost = gallons * cpg
+    return cost
+
+def miles_tank(mpg):
+    tank = float(input("Enter the amount of gallons of gas your car can hold: "))
+    return tank*mpg
+
+def miles_dollar(cpg, mpg):
+    return mpg/cpg
+
+def money_mile(cpg,mpg):
+    return cpg/mpg
 
 
 def main():
-    option = (int(input(f"""Distance: {distance}
-    Cost Per Gallon: {cpg}
-    MPG: {mpg}
+    specs = [distance_assign(),cpg_assign(),mpg_assign()]
+    # distance = distance_assign()
+    # cpg = cpg_assign()
+    # mpg = mpg_assign()
+    while True:
+        print("")
+        option = (int(input(f"""
+        Distance: {specs[0]} miles
+        Cost Per Gallon: ${specs[1]:.2f}
+        MPG: {specs[2]}
 
-    Input a number:
-    1. Edit Distance
-    2. Edit Cost per Gallon
-    3. Edit Miles per Gallon
-    4. 
-    5. 
-    """)))
-    if option == 1:
-        -
-    elif option == 2:
-        -
-    elif option == 3:
-        -
-    elif option == 4:
-        -
-    elif option == 5:
-        -
-    else:
-        print("Invalid input. Try again")
-        main()
+        Input a number:
+        1. Edit Distance
+        2. Edit Cost per Gallon
+        3. Edit Miles per Gallon
+        4. Cost to drive
+        5. Miles per Tank
+        6. Miles per Dollar
+        7. Money per Mile
+        8. Exit
+        """)))
+        if option == 1:
+            specs[0] = distance_assign()
+        elif option == 2:
+            specs[1] = cpg_assign()
+        elif option == 3:
+            specs[2] = mpg_assign()
+        elif option == 4:
+            print("")
+            print(f"The appoximate cost to drive this distance is:\n${drive_cost(specs[0], specs[1], specs[2]):.2f}")
+        elif option == 5:
+            print("")
+            print(f"The approximate distance you can drive on a full tank is:\n{miles_tank(specs[2]):.1f} miles")
+        elif option == 6:
+            print("")
+            print(f"For ever $1 spent on gas, you can drive approximatly {miles_dollar(specs[1],specs[2]):.1f} miles.")
+        elif option == 7:
+            print("")
+            print(f"For every mile driven, it will cost you approximatly ${money_mile(specs[1],specs[2]):.2f}")
+        elif option == 8:
+            sys.exit(0)
+        else:
+            print("Invalid input. Try again")
 
 
 
