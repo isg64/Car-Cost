@@ -6,7 +6,6 @@ CPGNATIONAL = 3.19
 
 
 
-
 def distance_assign():
     print("")
     while True:
@@ -57,17 +56,17 @@ def mpg_assign():
             print("Invalid input, try again.")
     return mpg
 
-def drive_cost(distance, cpg, mpg):
-    gallons = distance / mpg
-    cost = gallons * cpg
+def drive_cost(specs):
+    gallons = specs[0] / specs[2]
+    cost = gallons * specs[1]
     return cost
 
-def miles_tank(mpg):
+def miles_tank(specs):
     tank = float(input("Enter the amount of gallons of gas your car can hold: "))
-    return tank*mpg
+    return tank*specs[2]
 
-def miles_dollar(cpg, mpg):
-    return mpg/cpg
+def miles_dollar(specs):
+    return specs[2]/specs[1]
 
 def money_mile(cpg,mpg):
     return cpg/mpg
@@ -80,7 +79,7 @@ def main():
     # mpg = mpg_assign()
     while True:
         print("")
-        option = (int(input(f"""
+        option = input(f"""
         Distance: {specs[0]} miles
         Cost Per Gallon: ${specs[1]:.2f}
         MPG: {specs[2]}
@@ -94,29 +93,31 @@ def main():
         6. Miles per Dollar
         7. Money per Mile
         8. Exit
-        """)))
-        if option == 1:
+
+        q to Quit
+        =>""").lower()
+        if option == '1':
             specs[0] = distance_assign()
-        elif option == 2:
+        elif option == '2':
             specs[1] = cpg_assign()
-        elif option == 3:
+        elif option == '3':
             specs[2] = mpg_assign()
-        elif option == 4:
+        elif option == '4':
             print("")
-            print(f"The appoximate cost to drive this distance is:\n${drive_cost(specs[0], specs[1], specs[2]):.2f}")
-        elif option == 5:
+            print(f"The appoximate cost to drive this distance is:\n${drive_cost(specs):.2f}")
+        elif option == '5':
             print("")
-            print(f"The approximate distance you can drive on a full tank is:\n{miles_tank(specs[2]):.1f} miles")
-        elif option == 6:
+            print(f"The approximate distance you can drive on a full tank is:\n{miles_tank(specs):.1f} miles")
+        elif option == '6':
             print("")
-            print(f"For ever $1 spent on gas, you can drive approximatly {miles_dollar(specs[1],specs[2]):.1f} miles.")
-        elif option == 7:
+            print(f"For ever $1 spent on gas, you can drive approximatly {miles_dollar(specs):.1f} miles.")
+        elif option == '7':
             print("")
             print(f"For every mile driven, it will cost you approximatly ${money_mile(specs[1],specs[2]):.2f}")
-        elif option == 8:
+        elif option == '8' or option == 'q':
             sys.exit(0)
         else:
-            print("Invalid input. Try again")
+            print("Invalid option. Try again")
 
 
 
