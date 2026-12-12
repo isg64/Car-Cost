@@ -9,23 +9,52 @@ CPGNATIONAL = 3.19
 
 def distance_assign():
     print("")
-    distance = float(input("Enter the number of miles that you need to drive: "))
+    while True:
+        distance = input("Enter the number of miles that you need to drive: ")
+        try:
+            distance = float(distance)
+            if distance > 0:
+                break
+            else:
+                print("Input a positive number.")
+        except ValueError:
+            print("Invalid input, try again.")
     return distance
 
 def cpg_assign():
     print("")
-    print("Press 0 if you're unsure. It will autofill to current local price.")
-    cpg = float(input("Enter the current cost per gallon: "))
-    if cpg == 0:
-        cpg = CPGNATIONAL
+    while True:
+        print("Press 0 if you're unsure. It will autofill to current local price.")
+        cpg = input("Enter the current cost per gallon: ")
+        try:
+            cpg = float(cpg)
+            if cpg == 0:
+                cpg = CPGNATIONAL
+                break
+            elif cpg > 0:
+                break
+            else:
+                print("Input a positive number.")
+        except ValueError:
+            print("Invalid input, try again.")
     return cpg
 
 def mpg_assign():
     print("")
-    print("Press 0 if you're unsure. It will autofill to National Average.")
-    mpg = float(input("Enter your car's miles per gallon: "))
-    if mpg == 0:
-        mpg = MPGNATIONAL
+    while True:
+        print("Press 0 if you're unsure. It will autofill to National Average.")
+        mpg = input("Enter your car's miles per gallon: ")
+        try:
+            mpg = float(mpg)
+            if mpg == 0:
+                mpg = MPGNATIONAL
+                break
+            elif mpg > 0:
+                break
+            else:
+                print("Input a positive number.")
+        except ValueError:
+            print("Invalid input, try again.")
     return mpg
 
 def drive_cost(distance, cpg, mpg):
