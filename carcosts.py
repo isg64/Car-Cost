@@ -1,9 +1,8 @@
 import sys
 
 
-MPGNATIONAL = 25.6
-CPGNATIONAL = 3.19
-
+_MPGNATIONAL = 25.6
+_CPGNATIONAL = 3.19
 
 
 def distance_assign():
@@ -28,7 +27,7 @@ def cpg_assign():
         try:
             cpg = float(cpg)
             if cpg == 0:
-                cpg = CPGNATIONAL
+                cpg = _CPGNATIONAL
                 break
             elif cpg > 0:
                 break
@@ -46,7 +45,7 @@ def mpg_assign():
         try:
             mpg = float(mpg)
             if mpg == 0:
-                mpg = MPGNATIONAL
+                mpg = _MPGNATIONAL
                 break
             elif mpg > 0:
                 break
@@ -74,9 +73,6 @@ def money_mile(cpg,mpg):
 
 def main():
     specs = [distance_assign(),cpg_assign(),mpg_assign()]
-    # distance = distance_assign()
-    # cpg = cpg_assign()
-    # mpg = mpg_assign()
     while True:
         print("")
         option = input(f"""
